@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Git Command Reference Guide</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🔧 Git Command Reference</h1>
+            <p>Your complete guide to Git version control</p>
+        </header>
+
+        <nav class="tab-nav">
+            <button class="tab-btn active" data-tab="basics">Basics</button>
+            <button class="tab-btn" data-tab="commands">Commands</button>
+            <button class="tab-btn" data-tab="workflow">Workflow</button>
+            <button class="tab-btn" data-tab="definitions">Definitions</button>
+        </nav>
+
+        <main>
+            <!-- Git Basics Tab -->
+            <div class="tab-content active" id="basics">
+                <h2>Git Basics</h2>
+                <div class="content-grid">
+                    <div class="info-card">
+                        <h3>What is Git?</h3>
+                        <p>Git is a distributed version control system that tracks changes in source code during software development.</p>
+                        <ul>
+                            <li>🔄 Track file changes</li>
+                            <li>👥 Collaborate with teams</li>
+                            <li>🔙 Revert to previous versions</li>
+                            <li>🌿 Create branches for features</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="info-card">
+                        <h3>Git vs GitHub</h3>
+                        <div class="comparison">
+                            <div class="git-side">
+                                <h4>Git</h4>
+                                <p>Version control system</p>
+                                <p>Runs locally</p>
+                                <p>Command line tool</p>
+                            </div>
+                            <div class="github-side">
+                                <h4>GitHub</h4>
+                                <p>Web-based platform</p>
+                                <p>Cloud hosting service</p>
+                                <p>Collaboration features</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Commands Tab -->
+            <div class="tab-content" id="commands">
+                <h2>Essential Git Commands</h2>
+                <div class="commands-container">
+                    <div class="command-category">
+                        <h3>Setup & Configuration</h3>
+                        <div class="command-list">
+                            <div class="command-item">
+                                <code>git init</code>
+                                <span>Initialize a new Git repository</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git config --global user.name "Your Name"</code>
+                                <span>Set your username</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git config --global user.email "email@example.com"</code>
+                                <span>Set your email</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="command-category">
+                        <h3>Basic Operations</h3>
+                        <div class="command-list">
+                            <div class="command-item">
+                                <code>git status</code>
+                                <span>Check repository status</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git add .</code>
+                                <span>Stage all files</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git add filename</code>
+                                <span>Stage specific file</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git commit -m "message"</code>
+                                <span>Commit staged changes</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git log</code>
+                                <span>View commit history</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="command-category">
+                        <h3>Remote Operations</h3>
+                        <div class="command-list">
+                            <div class="command-item">
+                                <code>git remote add origin &lt;url&gt;</code>
+                                <span>Add remote repository</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git push -u origin main</code>
+                                <span>Push to remote (first time)</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git push</code>
+                                <span>Push changes to remote</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git pull</code>
+                                <span>Pull changes from remote</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git clone &lt;url&gt;</code>
+                                <span>Clone remote repository</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="command-category">
+                        <h3>Branching</h3>
+                        <div class="command-list">
+                            <div class="command-item">
+                                <code>git branch</code>
+                                <span>List all branches</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git branch &lt;name&gt;</code>
+                                <span>Create new branch</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git checkout &lt;branch&gt;</code>
+                                <span>Switch to branch</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git checkout -b &lt;name&gt;</code>
+                                <span>Create and switch to branch</span>
+                            </div>
+                            <div class="command-item">
+                                <code>git merge &lt;branch&gt;</code>
+                                <span>Merge branch into current</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Workflow Tab -->
+            <div class="tab-content" id="workflow">
+                <h2>Git Workflow</h2>
+                <div class="workflow-container">
+                    <div class="workflow-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h3>Initialize Repository</h3>
+                            <code>git init</code>
+                            <p>Start tracking your project with Git</p>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h3>Stage Changes</h3>
+                            <code>git add .</code>
+                            <p>Select files to include in next commit</p>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h3>Commit Changes</h3>
+                            <code>git commit -m "Description"</code>
+                            <p>Save a snapshot of your changes</p>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">4</div>
+                        <div class="step-content">
+                            <h3>Connect Remote</h3>
+                            <code>git remote add origin &lt;url&gt;</code>
+                            <p>Link to GitHub repository</p>
+                        </div>
+                    </div>
+                    
+                    <div class="workflow-step">
+                        <div class="step-number">5</div>
+                        <div class="step-content">
+                            <h3>Push to Remote</h3>
+                            <code>git push -u origin main</code>
+                            <p>Upload your commits to GitHub</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="use-cases">
+                    <h3>Common Use Cases</h3>
+                    <div class="use-case-grid">
+                        <div class="use-case">
+                            <h4>🔄 Daily Development</h4>
+                            <p>Track changes, commit frequently, push to backup your work</p>
+                        </div>
+                        <div class="use-case">
+                            <h4>👥 Team Collaboration</h4>
+                            <p>Multiple developers working on the same project simultaneously</p>
+                        </div>
+                        <div class="use-case">
+                            <h4>🌿 Feature Development</h4>
+                            <p>Create branches for new features, merge when complete</p>
+                        </div>
+                        <div class="use-case">
+                            <h4>🔙 Version History</h4>
+                            <p>Revert to previous versions when bugs are introduced</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Definitions Tab -->
+            <div class="tab-content" id="definitions">
+                <h2>Git Terminology</h2>
+                <div class="definitions-container">
+                    <div class="definition-item">
+                        <h3>Repository (Repo)</h3>
+                        <p>A directory that contains your project files and Git's tracking information</p>
+                    </div>
+                    
+                    <div class="definition-item">
+                        <h3>Commit</h3>
+                        <p>A snapshot of your project at a specific point in time with a descriptive message</p>
+                    </div>
+                    
+                    <div class="definition-item">
+                        <h3>Staging Area</h3>
+                        <p>A space where you prepare files before committing them to the repository</p>
+                    </div>
+                    
+                    <div class="definition-item">
+                        <h3>Branch</h3>
+                        <p>A parallel version of your repository that allows you to work on different features</p>
+                    </div>
+                    
+                    <div class="definition-item">
+                        <h3>Merge</h3>
+                        <p>The process of combining changes from one branch into another</p>
+                    </div>
+                    
+                    <div class="definition-item">
+                        <h3>Clone</h3>
+                        <p>Creating a local copy of a remote repository on your computer</p>
+                    </div>
+                    
+                    <div class="definition-item">
+                        <h3>Push</h3>
+                        <p>Uploading your local commits to a remote repository (like GitHub)</p>
+                    </div>
+                    
+                    <div class="definition-item">
+                        <h3>Pull</h3>
+                        <p>Downloading and merging changes from a remote repository to your local repository</p>
+                    </div>
+                    
+                    <div class="definition-item">
+                        <h3>Remote</h3>
+                        <p>A version of your repository hosted on a server (like GitHub, GitLab)</p>
+                    </div>
+                    
+                    <div class="definition-item">
+                        <h3>Working Directory</h3>
+                        <p>The folder on your computer where you edit files and make changes</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>🚀 Master Git commands and become a version control expert!</p>
+            <button id="cheat-sheet-btn">📋 Download Cheat Sheet</button>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
