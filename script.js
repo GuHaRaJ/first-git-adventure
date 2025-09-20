@@ -236,3 +236,44 @@ document.querySelector('.container').style.cssText = `
     transform: translateY(20px);
     transition: all 0.5s ease;
 `;
+
+    // Enhanced search with highlighting functionality
+    function highlightSearchResults(searchTerm) {
+        const commandItems = document.querySelectorAll('.command-item');
+        
+        commandItems.forEach(item => {
+            const code = item.querySelector('code');
+            const description = item.querySelector('span');
+            
+            // Remove previous highlights
+            code.innerHTML = code.textContent;
+            description.innerHTML = description.textContent;
+            
+            if (searchTerm && searchTerm.length > 0) {
+                // Highlight matching text
+                const regex = new RegExp(`(${searchTerm})`, 'gi');
+                code.innerHTML = code.textContent.replace(regex, '<mark style="background: yellow; color: black;">$1</mark>');
+                description.innerHTML = description.textContent.replace(regex, '<mark style="background: yellow; color: black;">$1</mark>');
+            }
+        });
+    }
+    
+    // Update the existing search input event listener
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const commandItems = document.querySelectorAll('.command-item');
+        
+        commandItems.forEach(item => {
+            const code = item.querySelector('code').textContent.toLowerCase();
+            const description = item.querySelector('span').textContent.toLowerCase();
+            
+            if (code.includes(searchTerm) || description.includes(searchTerm)) {
+                item.style.display = 'flex';
+            } else {
+                item.style.display = 'none';
+            }
+        });
+        
+        // Add highlighting
+        highlightSearchResults(this.value);
+    });
